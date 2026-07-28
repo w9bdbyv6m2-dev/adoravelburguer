@@ -1,0 +1,47 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-display: "Playfair Display", serif;
+  
+  --color-brand: #ffffff;
+  --color-brand-light: #f4f4f5;
+  --color-brand-dark: #d4d4d8;
+  
+  --color-dark: #09090b;
+  --color-dark-surface: #121214;
+  --color-dark-border: #27272a;
+
+  --color-light: #ffffff;
+  --color-light-surface: #f4f4f5;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-dark text-light antialiased selection:bg-white selection:text-dark;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+  background-attachment: fixed;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  @apply bg-dark;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-border rounded-full hover:bg-zinc-600 transition-colors;
+}
+
+/* Smooth reveal utility class */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(30px);
+}
